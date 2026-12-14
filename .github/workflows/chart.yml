@@ -1,0 +1,35 @@
+name: chart
+
+# redraws the chart once a day, as the only commit of the `daily` branch.
+# signed by the actions bot: these commits add nothing to my own count.
+on:
+  schedule:
+    - cron: "23 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: chart
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustc -O --edition 2021 chart/draw.rs -o "$RUNNER_TEMP/draw"
+      - run: |
+          gh api graphql -f query='{user(login:"soloaga"){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}' \
+            --jq '.data.user.contributionsCollection.contributionCalendar.weeks[] | [.contributionDays[] | "\(.date) \(.contributionCount)"] | join(" ")' > "$RUNNER_TEMP/weeks.txt"
+          "$RUNNER_TEMP/draw" chart < "$RUNNER_TEMP/weeks.txt"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan daily
+          git rm -rq --cached .
+          git add chart/*.svg
+          git commit -qm "chore(chart): redraw the chart"
+          git push --force origin daily
