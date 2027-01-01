@@ -37,7 +37,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/soloaga/soloaga/main/art/type/stack-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/soloaga/soloaga/main/art/type/stack-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/soloaga/soloaga/main/art/type/stack-wide-dark.svg">
-  <img src="https://raw.githubusercontent.com/soloaga/soloaga/main/art/type/stack-wide-light.svg" width="100%" alt="rust 39%, python 39%, typescript 14%, shell 4%, javascript 2%, sql 0.9%, and css, html, typst and ruby. next.js, react, tailwind, node.js, postgres, supabase, vercel, cloudflare, git, actions">
+  <img src="https://raw.githubusercontent.com/soloaga/soloaga/main/art/type/stack-wide-light.svg" width="100%" alt="rust 39%, python 39%, typescript 14%, shell 4%, javascript 2%, sql 0.9%, and css, html, typst and ruby. next.js, react, tailwind, node.js, postgres, vercel, cloudflare, git, actions">
 </picture>
 
 </details>
